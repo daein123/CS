@@ -15,12 +15,13 @@
 | 보안 | [`security/`](./security) | XSS, CSRF, SQL Injection, 인증/인가, 암호화 |
 | 소프트웨어 설계 | [`software-engineering/`](./software-engineering) | OOP/SOLID, 디자인 패턴, 테스트, 아키텍처 |
 | 언어 | [`language/`](./language) | 언어별 런타임/메모리 모델 (예: JS 이벤트 루프, JVM) |
+| 코딩테스트 | [`coding-test/`](./coding-test) | 백준, 프로그래머스, LeetCode 문제 풀이 (규칙은 폴더 README 참고) |
 
 ## 작성 규칙
 
 - 새 노트는 [`_templates/concept.md`](./_templates/concept.md)를 복사해서 시작합니다.
 - 파일명은 영어 kebab-case: `network/tcp-handshake.md`
-- 폴더 깊이는 최대 2단계(분야/파일). 하위 폴더는 파일이 15개를 넘을 때만 만듭니다.
+- 폴더 깊이는 최대 2단계(분야/파일). 하위 폴더는 파일이 15개를 넘을 때만 만듭니다. 예외로 `coding-test/`는 플랫폼별 3단계입니다.
 - 분야가 겹치면 **본질이 있는 쪽**에 쓰고 다른 쪽에서 링크합니다.
   - 예: HTTP 프로토콜 자체는 `network/`, 브라우저가 HTTP를 어떻게 쓰는지는 `web/`
 - 그림은 Mermaid 코드블록(GitHub에서 바로 렌더링)으로 그립니다.
