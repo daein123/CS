@@ -3,7 +3,7 @@ title: Java Map과 Set
 category: language
 tags: [java, collections, map, set, hashmap, hashset]
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-11-03
 ---
 
 # Java Map과 Set
@@ -204,6 +204,65 @@ map.computeIfPresent(k, (key, v) -> v == 1 ? null : v - 1);
 
 `HashMap`은 스레드 안전하지 않다. 여러 스레드가 동시에 쓰면 값이 사라질 수 있다. `ConcurrentHashMap`을 쓰고, 개수 세기는 `merge`처럼 한 번에 처리하는 메서드를 쓴다(`get` 후 `put`은 그 사이에 다른 스레드가 끼어든다).
 
+### 4-7. HashMap vs HashSet: 무엇을 고를까
+
+**같은 일을 하는 메서드 비교**
+
+| 하는 일 | HashMap | HashSet |
+|---|---|---|
+| 넣기 | `put(k, v)` → 이전 값 반환(없으면 null) | `add(e)` → 새로 들어가면 true |
+| 이미 있을 때 넣으면 | 값을 **덮어씀** | **무시**하고 false 반환 |
+| 있는지 확인 | `containsKey(k)` | `contains(e)` |
+| 값 꺼내기 | `get(k)`, `getOrDefault(k, d)` | 없음 (있다/없다만 앎) |
+| 지우기 | `remove(k)` → 지운 값 | `remove(e)` → true/false |
+
+- `add`의 반환값을 쓰면 "처음 보는 값인가"를 한 번에 확인할 수 있다. `if (!seen.add(x)) { /* 중복 */ }`. `contains` 후 `add`로 두 번 찾을 필요가 없다.
+
+**코딩테스트 선택 기준**
+
+- 원소마다 **딸린 정보**(개수, 인덱스, 첫 등장 위치)가 필요하면 → `HashMap`
+- **있다/없다만** 필요하면(중복 제거, 방문 체크, "이 값이 존재하나?") → `HashSet`
+- 예: [전화번호 목록](../coding-test/programmers/42577-phone-book.md)은 "이 접두어가 번호로 존재하나?"만 물으므로 `HashSet<String>`
+
+### 4-8. char를 key로 쓰기: 래퍼 타입
+
+제네릭에는 기본형을 넣을 수 없다. `int` 대신 `Integer`를 쓰는 것처럼 `char`는 `Character`로 적는다.
+
+```java
+Map<Character, Integer> count = new HashMap<>();   // ⭕
+Set<Character> seen = new HashSet<>();             // ⭕
+Map<char, Integer> m;                              // ❌ 컴파일 에러
+
+for (char c : "banana".toCharArray()) {
+    count.merge(c, 1, Integer::sum);   // char → Character 자동 박싱
+}
+// {a=3, b=1, n=2}
+```
+
+주의할 점
+
+1. **`'a'`와 `"a"`는 다른 key다.** `Character`와 `String`이라 `seen.contains("a")`는 `'a'`가 있어도 false다. `contains(Object)`가 아무 타입이나 받아서 **컴파일 에러도 안 난다.**
+2. **꺼낼 때 null 언박싱.** `int n = count.get('z');`에서 key가 없으면 null을 `int`로 바꾸다 NPE가 난다. `getOrDefault('z', 0)`을 쓴다.
+3. **기본형 변수에 `.add()`는 없다.** `char c; c.add(...)`처럼 Set 변수와 이름을 헷갈리면 컴파일 에러다.
+
+### 4-9. 문자 종류가 정해져 있으면 배열이 낫다
+
+소문자만 센다면 `HashMap`보다 `int[26]`이 빠르고 짧다.
+
+```java
+int[] cnt = new int[26];
+for (char c : s.toCharArray()) cnt[c - 'a']++;   // 'a' → 0, 'b' → 1, ...
+```
+
+| | `int[26]` | `HashMap<Character, Integer>` |
+|---|---|---|
+| 속도 | 배열 인덱스 접근, 박싱 없음 | 해시 계산 + 박싱 객체 생성 |
+| 메모리 | 약 120바이트 (배열 헤더 포함) | Entry 객체마다 수십 바이트 |
+| 쓸 때 | 소문자/대문자/숫자처럼 **범위가 정해짐** | 유니코드, 종류를 모름, 범위가 넓음 |
+
+- 대소문자 + 숫자가 섞이면 `int[128]`(ASCII)로 `cnt[c]++`도 된다.
+- 범위 밖 문자가 들어오면 `ArrayIndexOutOfBoundsException`이 나므로 입력 범위를 먼저 확인한다.
+
 ## 5. 스스로 답해보기
 
 - [ ] Q1. `Set`과 `HashSet`의 차이는? `new Set<>()`은 왜 안 되는가?
@@ -213,6 +272,9 @@ map.computeIfPresent(k, (key, v) -> v == 1 ? null : v - 1);
 - [ ] Q5. `getOrDefault`가 기본값이 아니라 null을 돌려주는 경우는?
 - [ ] Q6. 순회 중 `remove`를 하면 무슨 일이 생기고, 어떻게 피하는가?
 - [ ] Q7. `HashMap`, `LinkedHashMap`, `TreeMap`은 각각 언제 쓰는가?
+- [ ] Q8. 같은 key/값을 두 번 넣으면 `HashMap.put`과 `HashSet.add`는 각각 어떻게 동작하고 무엇을 돌려주는가?
+- [ ] Q9. `Map<char, Integer>`는 왜 안 되는가? `set.contains("a")`가 `'a'`를 못 찾는 이유는?
+- [ ] Q10. 문자 개수를 셀 때 `HashMap` 대신 `int[26]`을 쓰는 조건과 이유는?
 
 ## 참고
 
@@ -239,6 +301,9 @@ map.computeIfPresent(k, (key, v) -> v == 1 ? null : v - 1);
 - **스트림**(Stream, Java 8+): 컬렉션을 filter, map, max 같은 연산을 이어 붙여 처리하는 방식
 - **Optional**(`orElse`): 값이 없을 수도 있음을 나타내는 객체
 - **메서드 참조**(`Integer::sum`): `(a, b) -> a + b` 같은 람다를 줄여 쓴 문법
+- **래퍼 타입**(wrapper class): 기본형을 객체로 감싼 클래스. `char`→`Character`, `int`→`Integer`, `boolean`→`Boolean`
+- **박싱/언박싱**(boxing/unboxing): 기본형 ↔ 래퍼 객체 자동 변환. null을 언박싱하면 NPE
+- **ASCII** (American Standard Code for Information Interchange): 영문자, 숫자, 기호를 0~127 번호로 정한 문자 코드
 - **record** (Java 16+): equals, hashCode, toString을 자동으로 만들어 주는 불변 데이터 클래스
 - **JEP** (JDK Enhancement Proposal): Java 새 기능 제안 문서
 - **슬라이딩 윈도우**(sliding window): 일정 구간을 한 칸씩 옮기며 계산하는 기법
