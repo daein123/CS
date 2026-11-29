@@ -2,6 +2,8 @@
 
 개발자 역량을 위한 CS 개념 정리 저장소. **한 파일 = 한 개념**, 분야별 폴더로 관리합니다.
 
+사이트로 보기: https://daein123.github.io/cs/ (main에 push하면 자동 배포)
+
 ## 목차
 
 | 분야 | 폴더 | 다루는 범위 |
@@ -26,3 +28,11 @@
   - 예: HTTP 프로토콜 자체는 `network/`, 브라우저가 HTTP를 어떻게 쓰는지는 `web/`
 - 그림은 Mermaid 코드블록(GitHub에서 바로 렌더링)으로 그립니다.
 - 공부할 주제 목록은 README 체크리스트 대신 GitHub Issues로 관리합니다.
+
+## 사이트 (VitePress)
+
+이 저장소의 마크다운이 그대로 사이트가 됩니다. 노트를 추가하면 사이드바와 분야별 목차에 자동으로 들어갑니다.
+
+- 사이트 제목은 노트 frontmatter의 `title`, 없으면 첫 번째 `#` 제목을 씁니다.
+- 새 분야 폴더를 만들 때만 [`.vitepress/categories.mjs`](./.vitepress/categories.mjs)에 한 줄 추가합니다.
+- 로컬 미리보기: `npm install` 후 `npm run docs:dev` (Node 20 이상)

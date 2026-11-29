@@ -1,0 +1,15 @@
+{
+  "name": "cs-study",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "docs:index": "node .vitepress/scripts/gen-category-index.mjs",
+    "docs:dev": "npm run docs:index && vitepress dev",
+    "docs:build": "npm run docs:index && vitepress build",
+    "docs:preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "mermaid": "^11.17.2",
+    "vitepress": "^1.6.4"
+  }
+}

@@ -1,0 +1,4 @@
+/* 모바일에서 표가 화면을 밀어내지 않도록 가로 스크롤 */
+.vp-doc table { display: block; overflow-x: auto; }
+/* 한글 본문 가독성 */
+.vp-doc p, .vp-doc li { line-height: 1.8; word-break: keep-all; }
