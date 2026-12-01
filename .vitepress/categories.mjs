@@ -14,7 +14,15 @@ export const CATEGORIES = [
   { dir: 'algorithm', label: '알고리즘' },
   { dir: 'security', label: '보안' },
   { dir: 'software-engineering', label: '소프트웨어 설계' },
-  { dir: 'language', label: '언어' },
+  {
+    dir: 'language',
+    label: '언어',
+    // 폴더는 그대로 두고 파일명 접두어로 묶습니다. (URL이 바뀌지 않게)
+    groups: [
+      { prefix: 'java-', label: 'Java' },
+      { prefix: 'js-', label: 'JS' },
+    ],
+  },
   {
     dir: 'coding-test',
     label: '코딩테스트',
@@ -50,4 +58,15 @@ export function listNotes(dir) {
       text: readTitle(path.join(abs, f)),
       link: `/${dir}/${f.replace(/\.md$/, '')}`,
     }))
+}
+
+// groups(파일명 접두어)가 있는 분야는 하위 그룹으로 나누고, 어느 그룹에도 안 맞는 노트는 rest로 둡니다.
+export function groupNotes(c) {
+  const notes = listNotes(c.dir)
+  const name = (n) => n.link.split('/').pop()
+  const groups = (c.groups ?? [])
+    .map((g) => ({ label: g.label, notes: notes.filter((n) => name(n).startsWith(g.prefix)) }))
+    .filter((g) => g.notes.length > 0)
+  const grouped = new Set(groups.flatMap((g) => g.notes))
+  return { groups, rest: notes.filter((n) => !grouped.has(n)) }
 }

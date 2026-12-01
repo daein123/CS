@@ -2,3 +2,6 @@
 .vp-doc table { display: block; overflow-x: auto; }
 /* 한글 본문 가독성 */
 .vp-doc p, .vp-doc li { line-height: 1.8; word-break: keep-all; }
+/* 사이드바 하위 그룹(언어 > Java·JS, 코딩테스트 > 프로그래머스 등)을 한 단계 들여써서
+   같은 높이의 노트 제목과 구분합니다. 그룹 안의 노트는 기본 들여쓰기(16px)를 그대로 씁니다. */
+.VPSidebarItem.level-1.collapsible { padding-left: 14px; }

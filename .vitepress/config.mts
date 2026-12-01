@@ -1,7 +1,7 @@
 import { defineConfig, type DefaultTheme } from 'vitepress'
 import fs from 'node:fs'
 import path from 'node:path'
-import { CATEGORIES, ROOT, listNotes } from './categories.mjs'
+import { CATEGORIES, ROOT, groupNotes, listNotes } from './categories.mjs'
 
 const REPO = 'https://github.com/daein123/cs'
 
@@ -17,7 +17,12 @@ function sidebar(): DefaultTheme.SidebarItem[] {
           .filter((g) => g.items.length > 0),
       }
     }
-    return { text: c.label, link: `/${c.dir}/`, collapsed: false, items: listNotes(c.dir) }
+    const { groups, rest } = groupNotes(c)
+    const items = [
+      ...groups.map((g) => ({ text: g.label, collapsed: false, items: g.notes })),
+      ...rest,
+    ]
+    return { text: c.label, link: `/${c.dir}/`, collapsed: false, items }
   }).filter((g) => g.items.length > 0) // 빈 분야는 사이드바에서 숨김
 }
 
