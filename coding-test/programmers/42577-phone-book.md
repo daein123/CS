@@ -4,7 +4,7 @@
 문제: https://school.programmers.co.kr/learn/courses/30/lessons/42577
 난이도: Lv. 2
 유형: 해시
-관련 개념: ../../language/java-map-set.md
+관련 개념: ../../language/java-set.md
 풀이 일자: 2026-11-03
 결과: 실패 후 재풀이 (HashSet에 번호 전체를 넣고 접두어 조회로 성공)
 

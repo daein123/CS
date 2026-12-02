@@ -273,7 +273,7 @@ sub.size();         // 이후 sub를 쓰는 순간 CME
 - [OpenJDK 소스: ArrayList.java](https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/ArrayList.java)
 - [JEP 431: Sequenced Collections](https://openjdk.org/jeps/431)
 - [Project Valhalla](https://openjdk.org/projects/valhalla/)
-- 관련 노트: [Java Map과 Set](./java-map-set.md)
+- 관련 노트: [Java Map](./java-map.md), [Java Set](./java-set.md)
 
 ---
 

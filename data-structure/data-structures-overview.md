@@ -131,7 +131,7 @@ flowchart TB
 5. 원소 수가 `용량 × 0.75`(로드 팩터)를 넘으면 테이블을 2배로 늘리고 전부 다시 배치한다.
 
 - 순서가 없다. 정렬된 순서가 필요하면 `TreeMap`, 넣은 순서가 필요하면 `LinkedHashMap`.
-- 자세히: [Java Map과 Set](../language/java-map-set.md)
+- 자세히: [Java Map](../language/java-map.md)
 
 ### 2-5. 트리: 계층과 정렬
 
