@@ -47,4 +47,5 @@ coding-test/
 개념 노트 기록과 섞이지 않도록 접두어를 구분합니다.
 
 - 풀이: `solve: [BOJ 1260] DFS와 BFS`
+  - 프로그래머스는 `[PGS 42626]`, LeetCode는 `[LC 2]`
 - 개념 노트: `docs: TCP 3-way handshake 정리`
