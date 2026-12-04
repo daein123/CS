@@ -27,6 +27,7 @@
 - 분야가 겹치면 **본질이 있는 쪽**에 쓰고 다른 쪽에서 링크합니다.
   - 예: HTTP 프로토콜 자체는 `network/`, 브라우저가 HTTP를 어떻게 쓰는지는 `web/`
 - 그림은 Mermaid 코드블록(GitHub에서 바로 렌더링)으로 그립니다.
+  - 비유 같은 일러스트는 `.vitepress/theme/illustrations/`에 SVG Vue 컴포넌트로 만들고 노트에서 `<Illust name="..." />`로 넣습니다. 테마 색을 따라가서 다크모드에서도 맞지만, **사이트에서만 보이고 GitHub 화면에서는 안 보이므로** 그림 아래에 핵심을 글로도 적습니다.
 - 공부할 주제 목록은 README 체크리스트 대신 GitHub Issues로 관리합니다.
 
 ## 사이트 (VitePress)
